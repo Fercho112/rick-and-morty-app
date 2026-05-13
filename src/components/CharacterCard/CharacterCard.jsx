@@ -1,7 +1,7 @@
 import { useAppContext } from "../../context/AppContext";
 
 export default function CharacterCard({ character }) {
-    const { isFavorite, addFavorite, removeFavorite } = useAppContext();
+    const { isFavorite, addFavorite, removeFavorite, setSelectedCharacter } = useAppContext();
     const favorite = isFavorite(character.id);
 
     const handleFavorite = (event) => {
@@ -10,7 +10,9 @@ export default function CharacterCard({ character }) {
     }
 
     return (
-        <div className="bg-gray-300 rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col gap-4 w-full">
+        <div
+            onClick={() => setSelectedCharacter(character)}
+            className="bg-gray-300 rounded-2xl shadow-sm border border-gray-100 p-4 flex flex-col gap-4 w-full cursor-pointer">
             <div className="w-full aspect-square relative">
                 <img
                     src={character.image}
