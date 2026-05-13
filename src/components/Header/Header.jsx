@@ -1,31 +1,24 @@
 
 
-export default function Header({ onToggleFavorites, isFavorites }) {
+export default function Header({ onToggleFavorites, isFavorites, searchCharacter, onSearch }) {
     return (
         <section className="w-full h-fit  flex flex-col items-center justify-between gap-6 py-5">
 
             <div className='w-full h-fit flex flex-col justify-between items-center gap-2'>
-                <span className='text-3xl font-bold'>
-                    Wubba lubba dub dub!
-                </span>
+                <span className='text-3xl font-bold'>Wubba lubba dub dub!</span>
+
                 {isFavorites ?
-                    <>
-                        <span className='text-xl font-bold'>
-                            Mis favoritos
-                        </span>
-                    </>
+                    <span className='text-xl font-bold'>Mis favoritos</span>
                     :
-                    <>
-                        <span className='text-xl font-bold'>
-                            Base de datos de personajes de Rick y Morty
-                        </span>
-                    </>
+                    <span className='text-xl font-bold'>Base de datos de personajes de Rick y Morty</span>
                 }
 
             </div>
 
             <div className='w-full h-fit flex flex-row justify-between items-center'>
-                <div className="flex items-center bg-gray-300 rounded-xl px-4 py-2 w-72">
+
+                <div className='flex items-center bg-gray-300 rounded-xl px-4 py-2 w-72'
+                    style={{ visibility: !isFavorites ? "visible" : "hidden" }}>
                     <svg
                         xmlns="http://www.w3.org/2000/svg"
                         className="h-5 w-5 text-gray-400 mr-2"
@@ -39,11 +32,14 @@ export default function Header({ onToggleFavorites, isFavorites }) {
                     <input
                         type="text"
                         placeholder="Buscar..."
+                        value={searchCharacter}
+                        onChange={(event) => onSearch(event.target.value)}
                         className="bg-transparent outline-none w-full text-gray-700 placeholder-gray-500"
                     />
                 </div>
+
                 <div
-                    onClick={() => onToggleFavorites()}
+                    onClick={onToggleFavorites}
                     className={`flex items-center rounded-xl pl-4 pr-1 py-1 gap-3 cursor-pointer transition-colors
                         ${isFavorites ? "bg-red-100 hover:bg-red-200" : "bg-blue-100 hover:bg-blue-200"}`}
                 >
