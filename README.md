@@ -30,7 +30,7 @@ npm run dev
 ## Decisiones técnicas
 
 **AbortController + debounce**
-Cada vez que el usuario cambia de página o escribe en el buscador, se cancela el request anterior antes de mandar el nuevo. Esto resuelve un problema "común", una respuesta lenta de otra página puede llegar después y ocupar un lugar que no le corresponde, o un error en la búsqueda no se muestre. El debounce de 800ms reduce la frecuencia de peticiones y evita llegar al límite de la API con clicks rápidos.
+Cada vez que el usuario cambia de página o escribe en el buscador, se cancela el request anterior antes de mandar el nuevo. Esto resuelve un problema "común", una respuesta lenta de otra página que puede llegar después y ocupar un lugar que no le corresponde, o un error en la búsqueda no se muestre. El debounce de 800ms reduce la frecuencia de peticiones y evita llegar al límite de la API con clicks rápidos.
 
 **404 no es un error**
 Cuando la búsqueda no encuentra resultados, la API devuelve 404. Ese caso se maneja en la capa de API como resultado vacío, no como error.
