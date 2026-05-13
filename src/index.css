@@ -1,0 +1,6 @@
+@import "tailwindcss";
+
+body {
+    padding-left: 95px;
+    padding-right: 95px;
+}
